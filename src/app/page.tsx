@@ -33,6 +33,7 @@ const heroSlides = [
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
@@ -76,7 +77,7 @@ export default function Home() {
               alt="TITAN Engineering (Pvt) Ltd. Sri Lanka Logo"
               width={400}
               height={133}
-              className="h-20 w-auto object-contain scale-[1.7] origin-left"
+              className="h-16 md:h-20 w-auto object-contain scale-150 md:scale-[1.7] origin-left"
             />
           </Link>
           {/* Navigation Links */}
@@ -112,22 +113,43 @@ export default function Home() {
               About
             </Link>
           </div>
-          {/* Trailing Action */}
+          {/* Trailing Action & Mobile Toggle */}
           <div className="flex items-center gap-4">
-            <button className="bg-primary-container text-on-primary rounded-2xl px-8 py-3 font-label-caps text-label-caps hover:opacity-90 transition-opacity scale-95 active:opacity-80">
+            <button className="hidden lg:block bg-primary-container text-on-primary rounded-2xl px-8 py-3 font-label-caps text-label-caps hover:opacity-90 transition-opacity scale-95 active:opacity-80">
               Request Consultation
+            </button>
+            <button 
+              className="md:hidden text-primary dark:text-inverse-primary p-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>
+                {isMobileMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
         <div className="w-full h-px bg-surface-container-lowest dark:bg-primary-container"></div>
+        {/* Mobile Menu Dropdown */}
+        {isMobileMenuOpen && (
+          <div className="absolute top-24 left-0 w-full bg-surface-container-lowest/95 dark:bg-primary-container/95 backdrop-blur-md border-b border-surface-variant flex flex-col items-center py-8 gap-6 md:hidden shadow-lg z-40">
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Projects</Link>
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Engineering</Link>
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Sustainability</Link>
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Innovation</Link>
+            <Link href="/about" className="font-bold uppercase tracking-widest text-primary" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
+            <button className="mt-4 bg-primary-container text-on-primary rounded-2xl px-8 py-3 font-label-caps text-label-caps">
+              Request Consultation
+            </button>
+          </div>
+        )}
       </nav>
 
       {/* Main Content */}
-      <main className="pt-32 pb-12">
+      <main className="pt-24 md:pt-32 pb-12">
         {/* Hero Section */}
-        <section className="max-w-container-max mx-auto px-gutter mb-section-padding">
+        <section className="max-w-container-max mx-auto px-4 md:px-gutter mb-section-padding">
           <div
-            className="relative w-full h-[600px] rounded-3xl overflow-hidden bg-surface-container transition-all duration-500 ease-in-out"
+            className="relative w-full h-[450px] md:h-[600px] rounded-2xl md:rounded-3xl overflow-hidden bg-surface-container transition-all duration-500 ease-in-out"
             style={{
               backgroundImage: `url('${heroSlides[currentSlide].image}')`,
               backgroundSize: "cover",
@@ -139,23 +161,22 @@ export default function Home() {
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent"></div>
             {/* Content */}
-            <div className="absolute bottom-0 left-0 w-full p-card-padding flex justify-between items-end">
+            <div className="absolute bottom-0 left-0 w-full p-6 md:p-card-padding flex flex-col md:flex-row justify-between items-start md:items-end gap-6 md:gap-0">
               <div className="max-w-3xl">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="font-label-caps text-label-caps text-on-primary">
+                <div className="flex items-center gap-2 mb-2 md:mb-4">
+                  <span className="font-label-caps text-[10px] md:text-label-caps text-on-primary">
                     {heroSlides[currentSlide].category}
                   </span>
                   <span
-                    className="material-symbols-outlined text-on-primary"
-                    style={{ fontSize: "16px" }}
+                    className="material-symbols-outlined text-on-primary text-[14px] md:text-[16px]"
                   >
                     arrow_forward
                   </span>
                 </div>
-                <h1 className="font-h1 text-h1 text-on-primary mb-6 transition-all duration-300">
+                <h1 className="text-3xl md:font-h1 md:text-h1 font-bold text-on-primary mb-3 md:mb-6 transition-all duration-300">
                   {heroSlides[currentSlide].title}
                 </h1>
-                <p className="font-body-lg text-body-lg text-on-primary/90 max-w-2xl transition-all duration-300">
+                <p className="text-sm md:font-body-lg md:text-body-lg text-on-primary/90 max-w-2xl transition-all duration-300 hidden sm:block">
                   {heroSlides[currentSlide].description}
                 </p>
                 {/* Carousel Dots */}
@@ -174,25 +195,23 @@ export default function Home() {
                 </div>
               </div>
               {/* Navigation Buttons */}
-              <div className="flex gap-4">
+              <div className="flex gap-2 md:gap-4 hidden sm:flex">
                 <button 
                   onClick={prevSlide}
-                  className="w-16 h-16 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:bg-on-primary hover:text-primary transition-colors backdrop-blur-sm"
+                  className="w-10 h-10 md:w-16 md:h-16 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:bg-on-primary hover:text-primary transition-colors backdrop-blur-sm"
                 >
                   <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "24px" }}
+                    className="material-symbols-outlined text-[18px] md:text-[24px]"
                   >
                     arrow_back
                   </span>
                 </button>
                 <button 
                   onClick={nextSlide}
-                  className="w-16 h-16 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:bg-on-primary hover:text-primary transition-colors backdrop-blur-sm"
+                  className="w-10 h-10 md:w-16 md:h-16 rounded-full border border-on-primary/30 flex items-center justify-center text-on-primary hover:bg-on-primary hover:text-primary transition-colors backdrop-blur-sm"
                 >
                   <span
-                    className="material-symbols-outlined"
-                    style={{ fontSize: "24px" }}
+                    className="material-symbols-outlined text-[18px] md:text-[24px]"
                   >
                     arrow_forward
                   </span>
@@ -446,7 +465,7 @@ export default function Home() {
       <footer className="w-full bg-[#0B132B] text-white">
         <div className="flex flex-col md:flex-row justify-between items-center px-8 md:px-gutter py-8 max-w-container-max mx-auto text-[14px]">
           {/* Left Side */}
-          <div className="flex flex-col mb-4 md:mb-0">
+          <div className="flex flex-col mb-6 md:mb-0 text-center md:text-left">
             <span className="font-bold">TITAN Engineering (Pvt) Ltd.</span>
             <span className="text-white/80 mt-1">200, Nawala Road, Narahenpita, Colombo 05, Sri Lanka</span>
           </div>

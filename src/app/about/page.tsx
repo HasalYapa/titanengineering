@@ -1,8 +1,10 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function About() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   return (
     <>
       {/* TopNavBar */}
@@ -15,7 +17,7 @@ export default function About() {
               alt="TITAN Engineering (Pvt) Ltd. Sri Lanka Logo"
               width={400}
               height={133}
-              className="h-20 w-auto object-contain scale-[1.7] origin-left"
+              className="h-16 md:h-20 w-auto object-contain scale-150 md:scale-[1.7] origin-left"
             />
           </Link>
           {/* Navigation Links */}
@@ -51,30 +53,51 @@ export default function About() {
               About
             </Link>
           </div>
-          {/* Trailing Action */}
+          {/* Trailing Action & Mobile Toggle */}
           <div className="flex items-center gap-4">
-            <button className="bg-primary-container text-on-primary rounded-2xl px-8 py-3 font-label-caps text-label-caps hover:opacity-90 transition-opacity scale-95 active:opacity-80">
+            <button className="hidden lg:block bg-primary-container text-on-primary rounded-2xl px-8 py-3 font-label-caps text-label-caps hover:opacity-90 transition-opacity scale-95 active:opacity-80">
               Request Consultation
+            </button>
+            <button 
+              className="md:hidden text-primary dark:text-inverse-primary p-2"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              <span className="material-symbols-outlined" style={{ fontSize: '28px' }}>
+                {isMobileMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
         <div className="w-full h-px bg-surface-container-lowest dark:bg-primary-container"></div>
+        {/* Mobile Menu Dropdown */}
+        {isMobileMenuOpen && (
+          <div className="absolute top-24 left-0 w-full bg-surface-container-lowest/95 dark:bg-primary-container/95 backdrop-blur-md border-b border-surface-variant flex flex-col items-center py-8 gap-6 md:hidden shadow-lg z-40">
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Projects</Link>
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Engineering</Link>
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Sustainability</Link>
+            <Link href="#" className="font-bold uppercase tracking-widest text-on-surface-variant" onClick={() => setIsMobileMenuOpen(false)}>Innovation</Link>
+            <Link href="/about" className="font-bold uppercase tracking-widest text-primary" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
+            <button className="mt-4 bg-primary-container text-on-primary rounded-2xl px-8 py-3 font-label-caps text-label-caps">
+              Request Consultation
+            </button>
+          </div>
+        )}
       </nav>
 
       {/* Main Content */}
-      <main className="flex-grow pt-32 pb-12">
-        <div className="max-w-container-max mx-auto px-gutter">
+      <main className="flex-grow pt-24 md:pt-32 pb-12">
+        <div className="max-w-container-max mx-auto px-4 md:px-gutter">
           {/* Page Header */}
-          <div className="mb-8 mt-4">
-            <nav aria-label="Breadcrumb" className="font-label-caps text-label-caps text-on-surface-variant mb-6">
+          <div className="mb-6 md:mb-8 mt-4">
+            <nav aria-label="Breadcrumb" className="font-label-caps text-[10px] md:text-label-caps text-on-surface-variant mb-4 md:mb-6">
               Home / About Us
             </nav>
-            <h1 className="font-h1 text-h1 text-on-surface mb-8">
+            <h1 className="text-4xl md:font-h1 md:text-h1 font-bold text-on-surface mb-6 md:mb-8">
               About Us
             </h1>
           </div>
           {/* Hero Banner */}
-          <div className="w-full h-[300px] rounded-xl overflow-hidden mb-8 relative bg-surface-container-high">
+          <div className="w-full h-[200px] md:h-[300px] rounded-xl overflow-hidden mb-8 relative bg-surface-container-high">
             <img 
               className="w-full h-full object-cover" 
               alt="A wide panoramic shot of a modern, monumental architectural structure composed of gleaming steel and expansive glass panels." 
@@ -118,7 +141,7 @@ export default function About() {
       <footer className="w-full bg-[#0B132B] text-white">
         <div className="flex flex-col md:flex-row justify-between items-center px-8 md:px-gutter py-8 max-w-container-max mx-auto text-[14px]">
           {/* Left Side */}
-          <div className="flex flex-col mb-4 md:mb-0">
+          <div className="flex flex-col mb-6 md:mb-0 text-center md:text-left">
             <span className="font-bold">TITAN Engineering (Pvt) Ltd.</span>
             <span className="text-white/80 mt-1">200, Nawala Road, Narahenpita, Colombo 05, Sri Lanka</span>
           </div>
